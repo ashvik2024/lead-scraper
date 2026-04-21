@@ -1,0 +1,28 @@
+node_modules/
+server/node_modules/
+frontend/node_modules/
+
+# Environment
+.env
+
+# Build output
+frontend/dist/
+
+# Scraper runtime outputs
+results/
+retry/
+data/
+logs/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor / tooling
+.config/
+.vscode/
+.idea/
