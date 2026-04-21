@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: contact-finder
+    runtime: node
+    region: oregon
+    plan: free
+
+    # Build: install all deps and compile the React frontend
+    buildCommand: |
+      npm install
+      cd server && npm install && cd ..
+      cd frontend && npm install && npm run build && cd ..
+
+    # Start: run the Express server which also serves the built frontend
+    startCommand: node server/index.js
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+
+      # Set this in the Render dashboard after creating the service:
+      # Get a free MongoDB connection string from https://cloud.mongodb.com
+      - key: MONGODB_URI
+        sync: false   # You will paste this in the Render dashboard
+
+    healthCheckPath: /api/health
