@@ -1,0 +1,14 @@
+node_modules
+server/node_modules
+frontend/node_modules
+frontend/dist
+.env
+.git
+.gitignore
+.claude
+logs
+data
+results
+retry
+websites.txt
+*.log
